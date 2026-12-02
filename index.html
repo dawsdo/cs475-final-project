@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did the software job market break?</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <!-- D3 v7 is bundled in lib/ so the page works offline and on any machine -->
+  <script src="lib/d3.v7.min.js"></script>
+</head>
+<body>
+  <main class="viz-root">
+    <header>
+      <h1>Did the software job market break?</h1>
+      <p class="subtitle">
+        Job postings on Indeed for 47 occupational sectors, as a share of each sector's own
+        level on Feb 1, 2020 (100 = pre-pandemic). <span class="key tech">Tech sectors</span>
+        vs. <span class="key other">every other sector</span>.
+      </p>
+    </header>
+
+    <!-- Stepper: the three stages of the argument. Buttons are keyboard-accessible. -->
+    <nav class="steps" aria-label="Story steps">
+      <button data-step="boom">1 · The boom</button>
+      <button data-step="bust">2 · The bust</button>
+      <button data-step="now">3 · Where it stands now</button>
+    </nav>
+    <p id="caption" class="caption" aria-live="polite"></p>
+
+    <div class="views">
+      <section>
+        <h2 id="bars-title"></h2>
+        <div id="bars"></div>
+      </section>
+      <section class="line-panel">
+        <h2 id="line-title"></h2>
+        <div id="line"></div>
+        <p class="hint">Hover the chart for exact values. Click or press Enter on any bar to
+          compare that sector with software development; click it again to clear.</p>
+      </section>
+    </div>
+
+    <footer>
+      Data: Indeed Hiring Lab, Job Postings Tracker (CC BY 4.0), github.com/hiring-lab/job_postings_tracker.
+      Seasonally adjusted 7-day averages, Feb 1, 2020 – <span id="end-date"></span>.
+      Indeed reports an index, not raw counts of postings.
+    </footer>
+  </main>
+
+  <!-- ONE tooltip, reused by every bar and by the line chart -->
+  <div id="tooltip" role="status"></div>
+  <script src="main.js"></script>
+</body>
+</html>

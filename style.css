@@ -1,0 +1,104 @@
+/* Colors live here as variables, so light and dark mode swap in one place.
+   Blue = tech sectors, orange = the sector the viewer picked to compare.
+   (Blue/orange stays distinguishable for the common types of colorblindness.) */
+.viz-root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --text: #191919;
+  --text-2: #5c5c5c;
+  --rule: #d9d9d9;
+  --tech: #257de0;
+  --other: #b8b8b8;
+  --pick: #f47230;
+  --all: #7a7a7a;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --surface: #191919;
+    --text: #efefef;
+    --text-2: #a3a3a3;
+    --rule: #3a3a3a;
+    --tech: #338ced;
+    --other: #5e5e5e;
+    --pick: #e76624;
+    --all: #9c9c9c;
+  }
+  body { background: #191919; }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #fff;
+}
+.viz-root {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 24px 24px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 14px; font-weight: 600; margin: 0 0 4px; }
+.subtitle, .caption, .hint, footer { color: var(--text-2); font-size: 13px; line-height: 1.45; }
+.subtitle { margin: 0 0 12px; max-width: 900px; }
+.caption { color: var(--text); font-size: 14px; min-height: 2.9em; margin: 8px 0 10px; max-width: 1000px; }
+.hint { margin: 6px 0 0; }
+footer { margin-top: 14px; font-size: 12px; }
+
+/* Words colored like the marks they describe: the legend lives in the sentence */
+.key { font-weight: 600; }
+.key::before { content: ""; display: inline-block; width: 10px; height: 10px;
+  border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.key.tech::before { background: var(--tech); }
+.key.other::before { background: var(--other); }
+
+/* Story stepper */
+.steps { display: flex; gap: 6px; }
+.steps button {
+  font: inherit; font-size: 13px; padding: 6px 12px; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--surface); color: var(--text);
+}
+.steps button[aria-pressed="true"] { border-color: var(--text); font-weight: 600; }
+.steps button:focus-visible { outline: 2px solid var(--tech); outline-offset: 2px; }
+
+.views { display: grid; grid-template-columns: 560px 1fr; gap: 28px; align-items: start; }
+.line-panel { position: sticky; top: 12px; }
+
+/* SVG text and axes use the text colors, never the series colors */
+svg { display: block; overflow: visible; }
+svg text { fill: var(--text-2); font-size: 11px; }
+.axis path, .axis line { stroke: var(--rule); }
+.axis text { fill: var(--text-2); }
+.y-labels .tick text { fill: var(--text); }
+.y-labels .tick line, .y-labels .domain { display: none; }
+
+.bar { cursor: pointer; }
+.bar:hover { opacity: 0.75; }
+.bar.tech { fill: var(--tech); }
+.bar.other { fill: var(--other); }
+.bar.picked { fill: var(--pick); }
+.bar:focus-visible { stroke: var(--text); stroke-width: 1.5; }
+.zero-line { stroke: var(--text-2); stroke-width: 1; }
+.bar-value { fill: var(--text); font-size: 10.5px; }
+
+.baseline { stroke: var(--text-2); stroke-width: 1; }
+.event-line { stroke: var(--rule); stroke-width: 1; }
+.event-label { fill: var(--text-2); font-size: 10.5px; }
+.series { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.series.all { stroke: var(--all); stroke-dasharray: 4 3; stroke-width: 1.5; }
+.series.sw { stroke: var(--tech); }
+.series.pick { stroke: var(--pick); }
+.end-label { font-size: 11px; fill: var(--text); }
+.peak-dot { fill: var(--tech); stroke: var(--surface); stroke-width: 2; }
+.crosshair { stroke: var(--text-2); stroke-width: 1; pointer-events: none; }
+
+#tooltip {
+  position: absolute; pointer-events: none; opacity: 0;
+  background: #191919; color: #fff; font: 12px/1.45 system-ui, sans-serif;
+  padding: 6px 9px; border-radius: 6px; max-width: 260px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
