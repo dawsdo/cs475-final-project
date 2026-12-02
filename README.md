@@ -15,9 +15,9 @@ D3 v7 is included in `lib/`, so the page doesn't need an internet connection.
 
 | File | What it is |
 |---|---|
-| `index.html` | Page structure: title, story stepper, both charts |
+| `index.html` | Page structure: title, measure dropdown, both charts |
 | `style.css` | Layout and colors (light and dark mode) |
-| `main.js` | The D3 code: data loading, ranked bar chart, linked line chart, interactions |
+| `main.js` | The D3 code: data loading, ranked bar chart, linked line chart, dropdown, tooltips, click-to-compare |
 | `data/sectors.csv` | One row per sector: latest value, peak value, peak date, tech/other group |
 | `data/series.csv` | Weekly index values for every sector, plus "All postings" |
 | `wrangle.py` | Rebuilds the two CSVs from the raw files |
