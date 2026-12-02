@@ -118,8 +118,8 @@ function draw(sectors, bySector) {
     const sorted = [...sectors].sort((a, b) => a[measure] - b[measure]);
 
     d3.select("#bars-title").text(measure === "now"
-      ? "Job postings today vs. Feb 2020"
-      : "Job postings today vs. each sector's own peak");
+      ? "Many job sectors are back above pre-pandemic levels. Tech isn't."
+      : "Tech jobs fell further from their peak than most");
 
     // x always includes 0 so bar length matches the value
     x.domain([Math.min(0, d3.min(sectors, d => d[measure])), Math.max(0, d3.max(sectors, d => d[measure]))]).nice();
@@ -177,7 +177,7 @@ function draw(sectors, bySector) {
     const show = selected && selected !== SW;
     d3.select("#line-title").text(show
       ? `${selected} (orange) vs. software (blue)`
-      : "Software job postings vs. all jobs, since Feb 2020");
+      : "Software jobs' rise and fall relative to all jobs (gray)");
     selectedPath.transition().duration(500)
       .attr("opacity", show ? 1 : 0)
       .attr("d", line(show ? bySector.get(selected) : all));
