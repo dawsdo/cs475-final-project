@@ -55,7 +55,10 @@ function draw(sectors, bySector) {
   const yAxis = barSvg.append("g").attr("class", "y-labels").attr("transform", `translate(${barM.left - 36},0)`);
   const zeroLine = barSvg.append("line").attr("class", "zero-line")
     .attr("y1", barM.top).attr("y2", barH - barM.bottom);
-
+  barSvg.append("text")
+    .attr("x", barW - barM.right).attr("y", barH - 2)
+    .attr("text-anchor", "end")
+    .text("% change in job postings");
   // ---------- line chart (drawn once) ----------
   const lineSvg = d3.select("#line").append("svg").attr("width", lineW).attr("height", lineH);
 
@@ -74,6 +77,9 @@ function draw(sectors, bySector) {
   lineSvg.append("g").attr("class", "axis")
     .attr("transform", `translate(${lineM.left},0)`)
     .call(d3.axisLeft(ly).ticks(6).tickFormat(pct));
+  lineSvg.append("text")
+    .attr("x", lineM.left).attr("y", lineM.top - 8)
+    .text("% change since Feb 2020");
 
   // 0% line = the Feb 2020 level
   lineSvg.append("line").attr("class", "baseline")
