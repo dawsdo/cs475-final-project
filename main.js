@@ -138,8 +138,9 @@ function draw(sectors, bySector) {
 
     // bold the tech sector names
     const groupOf = new Map(sectors.map(d => [d.sector, d.group]));
-    yAxis.selectAll(".tick text")
-      .style("font-weight", s => groupOf.get(s) === "tech" || s === selected ? 600 : 400);
+        yAxis.selectAll(".tick text")
+      .style("font-weight", s => groupOf.get(s) === "tech" || s === selected ? 700 : 400)
+      .style("fill", s => groupOf.get(s) === "tech" || s === selected ? "var(--text)" : "var(--text-2)");
 
     // bars, keyed by sector name so each bar slides to its new rank
     barSvg.selectAll(".bar")
